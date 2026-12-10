@@ -1,26 +1,51 @@
 (function () {
   const SUPABASE_URL = "https://ktrywlfeqerkmvnuhsxt.supabase.co";
   const SUPABASE_KEY = "sb_publishable_3JAsr_73BaNl-6ws0H6c_A_gIT9njcg";
-  const STATIC_COLUMNS = [["first_name", "First Name"], ["last_name", "Last Name"]];
+  const STATIC_COLUMNS = [
+    ["first_name", "First Name"],
+    ["last_name", "Last Name"],
+  ];
   const OPTIONAL_COLUMNS = {
+    filcom_poc_indicator: "FilCom POC",
+    prefix: "Prefix",
     phone: "Phone Number",
     email: "Email",
     city: "City",
-    industry: "Industry",
     company: "Company",
     position: "Position",
-    affiliation_group: "Affiliation Group",
+    filipino_community_in_pl_name: "Filipino Community in PL",
+    affiliation_group_classification: "Affiliation Group Classification",
   };
-  const SEARCHABLE = ["first_name", "last_name", ...Object.keys(OPTIONAL_COLUMNS)];
+  const DATA_COLUMNS = [
+    "filcom_poc_indicator",
+    "prefix",
+    "first_name",
+    "last_name",
+    "phone",
+    "email",
+    "city",
+    "company",
+    "position",
+    "filipino_community_in_pl_name",
+    "affiliation_group_classification",
+  ];
+  const searchForm = document.getElementById("search-form");
   const searchInput = document.getElementById("search-input");
+  const searchButton = document.getElementById("search-btn");
   const statusEl = document.getElementById("search-status");
   const container = document.getElementById("results-container");
   const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-column]'));
   let allRows = [];
+  let lastQuery = "";
+  let loadError = false;
 
   function setStatus(message, kind) {
     statusEl.textContent = message;
     statusEl.className = "status" + (kind ? " " + kind : "");
+  }
+
+  function lettersIn(value) {
+    return value.match(/\p{L}/gu) || [];
   }
 
   function visibleColumns() {
@@ -31,33 +56,36 @@
     return columns;
   }
 
+  function rowValue(row, column) {
+    if (column === "filcom_poc_indicator") return row[column] ? "Yes" : "";
+    return row[column] || "";
+  }
+
   function filterRows(query) {
-    const words = query.split(/\s+/);
+    const words = query.toLocaleLowerCase().split(/\s+/);
     return allRows.filter(function (row) {
       return words.every(function (word) {
-        return SEARCHABLE.some(function (column) {
-          return (row[column] || "").toLowerCase().includes(word);
+        return DATA_COLUMNS.some(function (column) {
+          return String(rowValue(row, column)).toLocaleLowerCase().includes(word);
         });
       });
     });
   }
 
   function render() {
-    container.innerHTML = "";
-    const query = searchInput.value.trim().toLowerCase();
-    if (!query) {
-      setStatus("");
-      return;
-    }
-    const rows = filterRows(query);
+    container.replaceChildren();
+    if (!lastQuery) return;
+
+    const rows = filterRows(lastQuery);
     if (!rows.length) {
-      setStatus("No matching records found.");
+      setStatus("No matches found. Try refining your search text and try again.", "err");
       return;
     }
+
     setStatus(rows.length + " record(s) found.", "ok");
-    const columns = visibleColumns();
     const table = document.createElement("table");
     table.className = "admin-table";
+    const columns = visibleColumns();
     const headRow = table.createTHead().insertRow();
     for (const [, label] of columns) {
       const th = document.createElement("th");
@@ -67,28 +95,58 @@
     const tbody = table.createTBody();
     for (const row of rows) {
       const tr = tbody.insertRow();
-      for (const [key] of columns) tr.insertCell().textContent = row[key] || "";
+      for (const [key] of columns) {
+        tr.insertCell().textContent = rowValue(row, key);
+      }
     }
     container.appendChild(table);
   }
 
-  async function load() {
+  async function loadRows() {
+    searchButton.disabled = true;
     try {
-      const response = await fetch(SUPABASE_URL + "/rest/v1/embassy_submissions?select=*&order=created_at.desc", {
-        headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY },
-      });
-      if (!response.ok) {
-        setStatus("Could not load the directory. Please try again later.", "err");
-        return;
-      }
+      const select = DATA_COLUMNS.join(",");
+      const response = await fetch(
+        SUPABASE_URL + "/rest/v1/embassy_submissions?select=" + select + "&order=created_at.desc",
+        { headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY } }
+      );
+      if (!response.ok) throw new Error("Directory request returned HTTP " + response.status);
       allRows = await response.json();
-      render();
-    } catch (err) {
-      setStatus("Could not reach the directory service.", "err");
+      searchButton.disabled = false;
+    } catch (error) {
+      loadError = true;
+      setStatus("Could not load the directory. Please try again later.", "err");
     }
   }
 
-  searchInput.addEventListener("input", render);
-  checkboxes.forEach(function (box) { box.addEventListener("change", render); });
-  load();
+  searchForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    container.replaceChildren();
+    const query = searchInput.value.trim();
+    if (lettersIn(query).length < 2) {
+      lastQuery = "";
+      setStatus("Enter at least 2 letters to search.", "err");
+      return;
+    }
+    if (loadError) {
+      lastQuery = "";
+      setStatus("Could not load the directory. Please try again later.", "err");
+      return;
+    }
+    if (searchButton.disabled) {
+      lastQuery = "";
+      setStatus("The directory is still loading. Please try again in a moment.", "err");
+      return;
+    }
+    lastQuery = query.toLocaleLowerCase();
+    render();
+  });
+
+  checkboxes.forEach(function (box) {
+    box.addEventListener("change", function () {
+      if (lastQuery) render();
+    });
+  });
+
+  loadRows();
 })();

@@ -17,20 +17,12 @@
           <path d="M50 12 L18 24 V52 C18 70 32 84 50 90 V12 Z" fill="#0038a8" opacity="0.9"/>
           <circle cx="50" cy="46" r="13" fill="#fcd116"/>
           <g stroke="#fcd116" stroke-width="3" stroke-linecap="round">
-            <line x1="50" y1="27" x2="50" y2="21"/>
-            <line x1="50" y1="65" x2="50" y2="71"/>
-            <line x1="31" y1="46" x2="25" y2="46"/>
-            <line x1="69" y1="46" x2="75" y2="46"/>
-            <line x1="37" y1="33" x2="33" y2="29"/>
-            <line x1="63" y1="59" x2="67" y2="63"/>
-            <line x1="37" y1="59" x2="33" y2="63"/>
-            <line x1="63" y1="33" x2="67" y2="29"/>
+            <line x1="50" y1="27" x2="50" y2="21"/><line x1="50" y1="65" x2="50" y2="71"/>
+            <line x1="31" y1="46" x2="25" y2="46"/><line x1="69" y1="46" x2="75" y2="46"/>
+            <line x1="37" y1="33" x2="33" y2="29"/><line x1="63" y1="59" x2="67" y2="63"/>
+            <line x1="37" y1="59" x2="33" y2="63"/><line x1="63" y1="33" x2="67" y2="29"/>
           </g>
-          <g fill="#fcd116">
-            <circle cx="30" cy="74" r="3"/>
-            <circle cx="70" cy="74" r="3"/>
-            <circle cx="50" cy="82" r="3"/>
-          </g>
+          <g fill="#fcd116"><circle cx="30" cy="74" r="3"/><circle cx="70" cy="74" r="3"/><circle cx="50" cy="82" r="3"/></g>
         </svg>
       </div>
       <div class="titles">
@@ -40,48 +32,46 @@
       </div>
     </div>
   </header>
-
-  <nav class="site-nav">
-    <a href="index.html">Register</a>
-    <a href="search.html" class="active">Search</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" class="active" aria-current="page">Search</a>
+    <a href="register.html">Register</a>
   </nav>
-
   <main class="content">
     <p class="disclaimer">Unofficial sample website for demonstration purposes only.</p>
-
     <section class="search-panel" aria-labelledby="search-title">
-      <h2 id="search-title" class="visually-hidden">Search the community directory</h2>
-
-      <div class="search-row">
+      <h2 id="search-title" class="visually-hidden">Search the Filipino community directory</h2>
+      <form id="search-form" class="search-row">
         <label for="search-input" class="search-label">I am searching for</label>
-        <input type="search" id="search-input" class="search-input" placeholder="e.g. Warsaw Citi" autocomplete="off" />
-      </div>
-
+        <div class="search-controls">
+          <input type="search" id="search-input" class="search-input" placeholder="Enter at least 2 letters" autocomplete="off" />
+          <button type="submit" id="search-btn" class="action-button">Search</button>
+        </div>
+      </form>
       <div class="search-row columns-row">
         <span class="search-label">I want to see their</span>
         <fieldset class="column-choices">
           <legend class="visually-hidden">Columns to show</legend>
           <label class="checkbox static-col"><input type="checkbox" checked disabled /> First Name</label>
           <label class="checkbox static-col"><input type="checkbox" checked disabled /> Last Name</label>
+          <label class="checkbox"><input type="checkbox" data-column="filcom_poc_indicator" /> FilCom POC</label>
+          <label class="checkbox"><input type="checkbox" data-column="prefix" /> Prefix</label>
           <label class="checkbox"><input type="checkbox" data-column="phone" /> Phone Number</label>
           <label class="checkbox"><input type="checkbox" data-column="email" /> Email</label>
           <label class="checkbox"><input type="checkbox" data-column="city" /> City</label>
-          <label class="checkbox"><input type="checkbox" data-column="industry" /> Industry</label>
           <label class="checkbox"><input type="checkbox" data-column="company" /> Company</label>
           <label class="checkbox"><input type="checkbox" data-column="position" /> Position</label>
-          <label class="checkbox"><input type="checkbox" data-column="affiliation_group" /> Affiliation Group</label>
+          <label class="checkbox"><input type="checkbox" data-column="filipino_community_in_pl_name" /> Filipino Community in PL</label>
+          <label class="checkbox"><input type="checkbox" data-column="affiliation_group_classification" /> Affiliation Group Classification</label>
         </fieldset>
       </div>
-
       <p id="search-status" class="status" role="status" aria-live="polite"></p>
       <div id="results-container" class="results-container"></div>
     </section>
   </main>
-
   <footer class="site-footer">
-    <p>Sample static site &mdash; not affiliated with any government agency.</p>
+    <p>Unofficial sample &mdash; not affiliated with any government agency.</p>
+    <p>Powered by Euromax Business Solutions sp. z o.o.</p>
   </footer>
-
   <script src="search.js"></script>
 </body>
 </html>

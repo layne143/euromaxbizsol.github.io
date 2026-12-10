@@ -1,20 +1,20 @@
 (function () {
   const SUPABASE_URL = "https://ktrywlfeqerkmvnuhsxt.supabase.co";
   const SUPABASE_KEY = "sb_publishable_3JAsr_73BaNl-6ws0H6c_A_gIT9njcg";
-
   const form = document.getElementById("registration-form");
   const statusEl = document.getElementById("status");
   const submitBtn = document.getElementById("submit-btn");
   const FIELDS = {
+    prefix: "prefix",
     firstName: "first_name",
     lastName: "last_name",
     phone: "phone",
     email: "email",
     city: "city",
-    industry: "industry",
     company: "company",
     position: "position",
-    affiliationGroup: "affiliation_group",
+    filipinoCommunity: "filipino_community_in_pl_name",
+    affiliationClassification: "affiliation_group_classification",
   };
 
   function setStatus(message, kind) {
@@ -24,8 +24,8 @@
 
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
-    const payload = {};
-    let hasValue = false;
+    const payload = { filcom_poc_indicator: form.elements.filcomPoc.checked };
+    let hasValue = payload.filcom_poc_indicator;
     for (const [fieldName, column] of Object.entries(FIELDS)) {
       const value = form.elements[fieldName].value.trim().slice(0, 500);
       if (value) {
@@ -34,7 +34,7 @@
       }
     }
     if (!hasValue) {
-      setStatus("Please fill in at least one field before submitting.", "err");
+      setStatus("Please enter at least one value before submitting.", "err");
       return;
     }
     submitBtn.disabled = true;
@@ -56,7 +56,7 @@
       } else {
         setStatus("Submission failed. Please try again later.", "err");
       }
-    } catch (err) {
+    } catch (error) {
       setStatus("Could not reach the submission service. Please try again later.", "err");
     } finally {
       submitBtn.disabled = false;
