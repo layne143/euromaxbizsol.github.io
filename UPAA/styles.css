@@ -1,0 +1,56 @@
+:root {
+  --ph-blue: #0038a8;
+  --ph-blue-dark: #002a80;
+  --ph-red: #ce1126;
+  --ph-yellow: #fcd116;
+  --ink: #1b1b1b;
+  --border: #2b4ea2;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background: #fff; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.site-header { background: linear-gradient(180deg, #1552c8 0%, var(--ph-blue) 55%, var(--ph-blue-dark) 100%); color: #fff; padding: 14px 0; }
+.header-inner { max-width: 960px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 18px; }
+.seal { flex: 0 0 auto; display: flex; }
+.titles { display: flex; flex-direction: column; }
+.line-small { font-size: 0.72rem; letter-spacing: 0.12em; border-bottom: 1px solid rgba(255,255,255,.7); padding-bottom: 3px; margin-bottom: 3px; width: fit-content; }
+.titles h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: clamp(1.3rem, 4vw, 2rem); letter-spacing: 0.04em; border-bottom: 1px solid rgba(255,255,255,.7); padding-bottom: 4px; width: fit-content; }
+.line-sub { font-size: 0.8rem; letter-spacing: 0.18em; margin-top: 4px; }
+.site-nav { background: #f3f5fa; border-bottom: 1px solid #dfe4f0; padding: 0 20px; display: flex; gap: 4px; justify-content: center; }
+.site-nav a { display: inline-block; padding: 10px 22px; color: var(--ph-blue-dark); text-decoration: none; font-weight: 600; font-size: 0.95rem; border-bottom: 3px solid transparent; }
+.site-nav a:hover { background: #e8edf8; }
+.site-nav a.active { border-bottom-color: var(--ph-red); background: #fff; }
+.content { max-width: 960px; margin: 0 auto; padding: 28px 20px 60px; }
+.disclaimer { text-align: center; color: #666; font-size: 0.85rem; }
+.form-card { max-width: 620px; margin: 24px auto 0; border: 1.5px solid var(--border); border-radius: 4px; padding: 28px 32px 32px; }
+.form-card h2 { margin: 0 0 4px; color: var(--ph-blue); font-family: Georgia, serif; }
+.form-hint { margin: 0 0 20px; color: #666; font-size: 0.9rem; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.95rem; }
+.field input { width: 100%; padding: 9px 10px; border: 1px solid #b8c4de; border-radius: 3px; font-size: 1rem; }
+.field input:focus { outline: 2px solid var(--ph-blue); outline-offset: 1px; border-color: var(--ph-blue); }
+.actions { margin-top: 22px; text-align: center; }
+button[type="submit"] { background: var(--ph-blue); color: #fff; border: none; border-radius: 3px; padding: 11px 42px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+button[type="submit"]:hover { background: var(--ph-blue-dark); }
+button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
+.status { text-align: center; min-height: 1.3em; margin: 14px 0 0; font-size: 0.95rem; }
+.status.ok { color: #1a7a2e; }
+.status.err { color: var(--ph-red); }
+.site-footer { border-top: 1px solid #e3e3e3; padding: 16px 20px; text-align: center; color: #888; font-size: 0.8rem; }
+.search-panel { margin-top: 24px; }
+.search-row { display: flex; align-items: flex-start; gap: 24px; max-width: 720px; margin: 0 auto 26px; }
+.search-label { flex: 0 0 150px; font-weight: 600; padding-top: 10px; }
+.search-input { flex: 1; padding: 12px 14px; font-size: 1.05rem; border: 1.5px solid var(--border); border-radius: 3px; color: var(--ph-blue); }
+.search-input:focus { outline: 2px solid var(--ph-blue); outline-offset: 1px; }
+.column-choices { border: none; margin: 0; padding: 6px 0 0; display: flex; flex-direction: column; gap: 9px; }
+.checkbox { display: flex; align-items: center; gap: 9px; font-size: 1rem; cursor: pointer; }
+.checkbox input { width: 17px; height: 17px; accent-color: #2e9e44; cursor: pointer; }
+.checkbox.static-col { color: #555; }
+.checkbox.static-col input { cursor: not-allowed; }
+.results-container { max-width: 860px; margin: 18px auto 0; overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.admin-table th, .admin-table td { border: 1px solid #333; padding: 8px 12px; text-align: left; }
+.admin-table th { background: #eef2fb; color: var(--ph-blue-dark); }
+.admin-table tr:nth-child(even) td { background: #f8fafd; }
+@media (max-width: 560px) { .search-row { flex-direction: column; gap: 8px; } .search-label { flex: none; padding-top: 0; } .search-input { width: 100%; } }
