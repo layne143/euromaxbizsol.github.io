@@ -52,15 +52,25 @@ body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--ink);
 .checkbox span { overflow-wrap: anywhere; }
 .checkbox.static-col { color: #555; }
 .checkbox.static-col input { cursor: not-allowed; }
+.search-panel .status { scroll-margin-top: 20px; }
+.search-panel .status:focus-visible { outline: 2px solid var(--ph-blue); outline-offset: 4px; }
 .results-container { max-width: 1000px; margin: 18px auto 0; overflow-x: auto; }
+.results-container:not(:empty) { border: 1px solid #dfe7f3; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px rgba(0, 42, 128, .08); }
 .admin-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.admin-table th, .admin-table td { border: 1px solid #333; padding: 8px 10px; text-align: left; }
-.admin-table th { background: #eef2fb; color: var(--ph-blue-dark); white-space: nowrap; }
-.admin-table tr:nth-child(even) td { background: #f8fafd; }
+.admin-table th, .admin-table td { padding: 15px 18px; text-align: left; }
+.admin-table th { background: #f0f5ff; color: var(--ph-blue-dark); font-size: .8rem; letter-spacing: .02em; white-space: nowrap; }
+.admin-table td { border-top: 1px solid #e8edf5; color: #29364a; }
+.admin-table tbody tr:hover { background: #f6f9ff; }
 @media (max-width: 720px) {
   .search-row { grid-template-columns: 1fr; gap: 8px; }
   .search-label { padding-top: 0; }
   .column-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .results-container:not(:empty) { border: 0; background: transparent; box-shadow: none; overflow: visible; }
+  .admin-table, .admin-table tbody { display: block; }
+  .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .admin-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 12px; padding: 18px; border: 1px solid #dfe7f3; border-radius: 14px; background: #fff; box-shadow: 0 6px 20px rgba(0, 42, 128, .08); }
+  .admin-table td { display: block; min-width: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+  .admin-table td::before { content: attr(data-label); display: block; margin-bottom: 4px; color: var(--ph-blue-dark); font-size: .75rem; font-weight: 600; }
 }
 @media (max-width: 460px) {
   .header-inner { gap: 10px; padding: 0 12px; }

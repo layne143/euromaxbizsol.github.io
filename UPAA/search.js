@@ -85,18 +85,22 @@
     setStatus(rows.length + " record(s) found.", "ok");
     const table = document.createElement("table");
     table.className = "admin-table";
+    table.setAttribute("aria-label", "Search results");
     const columns = visibleColumns();
     const headRow = table.createTHead().insertRow();
     for (const [, label] of columns) {
       const th = document.createElement("th");
       th.textContent = label;
+      th.scope = "col";
       headRow.appendChild(th);
     }
     const tbody = table.createTBody();
     for (const row of rows) {
       const tr = tbody.insertRow();
-      for (const [key] of columns) {
-        tr.insertCell().textContent = rowValue(row, key);
+      for (const [key, label] of columns) {
+        const cell = tr.insertCell();
+        cell.dataset.label = label;
+        cell.textContent = rowValue(row, key);
       }
     }
     container.appendChild(table);
@@ -140,6 +144,10 @@
     }
     lastQuery = query.toLocaleLowerCase();
     render();
+    statusEl.tabIndex = -1;
+    statusEl.focus({ preventScroll: true });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    statusEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
 
   checkboxes.forEach(function (box) {
