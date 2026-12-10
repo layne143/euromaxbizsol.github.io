@@ -4,9 +4,9 @@
   const STATIC_COLUMNS = [
     ["first_name", "First Name"],
     ["last_name", "Last Name"],
+    ["filcom_poc_indicator", "FilCom POC Indicator"],
   ];
   const OPTIONAL_COLUMNS = {
-    filcom_poc_indicator: "FilCom POC",
     prefix: "Prefix",
     phone: "Phone Number",
     email: "Email",
